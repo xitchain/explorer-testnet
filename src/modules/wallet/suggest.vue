@@ -143,7 +143,7 @@ async function initParamsForKeplr() {
 function initParamsForMetamask() {
   conf.value = JSON.stringify(
     {
-      chainId: '0x18ae1',
+      chainId: '0x18ae2',
       chainName: 'Xitcoin Public Testnet',
       nativeCurrency: {
         name: 'Xitcoin',
@@ -232,7 +232,7 @@ async function suggest() {
       </label>
     </div>
 
-    <p class="mt-4 text-left" v-if="selected.chainName === 'xitcoin-testnet'">Cosmos chain ID: <strong>xitcoin-testnet-v2-1</strong>. EVM chain ID: <strong>101089</strong>. Explorer route: <code>xitcoin-testnet</code>.</p>
+    <p class="mt-4 text-left" v-if="selected.chainName === 'xitcoin-testnet'">Cosmos chain ID: <strong>xitcoin-testnet-pq-1</strong>. EVM chain ID: <strong>101090</strong>. Explorer route: <code>xitcoin-testnet</code>.</p>
     <div class="text-main mt-5">
       <textarea aria-label="Wallet network parameters" v-model="conf" class="textarea textarea-bordered w-full font-mono text-sm" rows="15" readonly></textarea>
     </div>
@@ -256,7 +256,7 @@ async function suggest() {
           If the chain is not officially supported by Keplr, submit these parameters to enable it.
         </span>
         <span v-else>
-          Add the Xitcoin EVM network (chain ID 101089) to Metamask.
+          Add the Xitcoin EVM network (chain ID 101090) to Metamask.
         </span>
       </div>
     </div>
