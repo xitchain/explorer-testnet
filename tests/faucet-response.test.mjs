@@ -33,7 +33,7 @@ test('actual component handles 202, legacy response and network ambiguity withou
     };
     const exports = {};
     const context = { exports, require: name => { assert.ok(name in modules, name); return modules[name]; }, fetch: async (url, options) => {
-      if (url.endsWith('/healthz')) return { ok: true, json: async () => ({ status: 'ok', chain_id: 'xitcoin-testnet-v2-1', claim_amount_xtc: '10', funded: true }) };
+      if (url.endsWith('/healthz')) return { ok: true, json: async () => ({ status: 'ok', chain_id: 'xitcoin-testnet-pq-1', claim_amount_xtc: '10', funded: true }) };
       assert.equal(url, '/synthetic-faucet/claim'); assert.equal(options.method, 'POST'); calls++;
       if (scenario === 'network-error') throw new Error('synthetic timeout');
       return { status: scenario === 'legacy' ? 200 : scenario === 'quota' ? 429 : 202, json: async () => {

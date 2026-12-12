@@ -77,7 +77,7 @@ test "$COMMIT" = "$EXPECTED_COMMIT"
 
 jq -e '
   .chain_name == "xitcoin-testnet" and
-  .sdk_version == "0.54.4" and
+  .sdk_version == "0.55.2" and
   .addr_prefix == "xtc" and
   .assets[0].base == "axtc" and
   .assets[0].exponent == "18" and
@@ -161,7 +161,7 @@ HEALTH="$(
 
 jq -e '
   .status == "ok" and
-  .chain_id == "xitcoin-testnet-v2-1" and
+  .chain_id == "xitcoin-testnet-pq-1" and
   .claim_amount_xtc == "10" and
   .funded == true
 ' <<<"$HEALTH" >/dev/null
@@ -205,7 +205,7 @@ for attempt in {1..12}; do
   HEIGHT_AFTER="$(jq -er '.result.sync_info.latest_block_height | tonumber' <<<"$RPC_AFTER")"
   CATCHING_UP="$(jq -r '.result.sync_info.catching_up' <<<"$RPC_AFTER")"
 
-  test "$CHAIN_ID" = 'xitcoin-testnet-v2-1' ||
+  test "$CHAIN_ID" = 'xitcoin-testnet-pq-1' ||
     fail "UNEXPECTED CHAIN ID: $CHAIN_ID"
   test "$CATCHING_UP" = 'false' ||
     fail "PUBLIC NODE IS CATCHING UP"

@@ -160,8 +160,7 @@ const reports = [];
             return route.abort();
           }
           if (
-            url.startsWith('https://rpc-testnet.xitchain.com') ||
-            /^https:\/\/(rpc|api)-testnet-pq\.xitchain\.com\//.test(url)
+            url.startsWith('https://rpc-testnet.xitchain.com')
           ) {
             const response = await route.fetch();
             return route.fulfill({
@@ -280,7 +279,7 @@ const reports = [];
             await dialog
               .locator('[data-chain-id]')
               .getAttribute('data-chain-id'),
-            'xitcoin-testnet-v2-1'
+            'xitcoin-testnet-pq-1'
           );
           for (const [key, value] of Object.entries({
             'data-rest': 'https://api-testnet.xitchain.com',
@@ -440,7 +439,7 @@ const reports = [];
           record.walletCalls.every(
             (call) =>
               call.method !== 'SIGNATURE_FORBIDDEN' &&
-              (!call.chainId || call.chainId === 'xitcoin-testnet-v2-1')
+              (!call.chainId || call.chainId === 'xitcoin-testnet-pq-1')
           )
         );
         assert.equal(record.blocked.length, 0);

@@ -22,7 +22,7 @@
   ],
   "coingecko": "",
   "snapshot_provider": "",
-  "sdk_version": "0.54.4",
+  "sdk_version": "0.55.2",
   "coin_type": "60",
   "min_tx_fee": "1",
   "addr_prefix": "xtc",
@@ -48,14 +48,11 @@
     "parameters",
     "consensus"
   ],
-  "keplr_features": [
-    "ibc-go",
-    "ibc-transfer"
-  ],
+  "keplr_features": [],
   "keplr_price_step": {
-    "low": 7e-18,
-    "average": 1e-17,
-    "high": 2e-17
+    "low": 7E-18,
+    "average": 1E-17,
+    "high": 2E-17
   },
   "faucet": {
     "amount": "10000000000000000000axtc",

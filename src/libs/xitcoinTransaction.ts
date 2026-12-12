@@ -1,7 +1,7 @@
 import { fromBech32 } from '@cosmjs/encoding';
 
 export const XITCOIN = Object.freeze({
-  chainId: 'xitcoin-testnet-v2-1',
+  chainId: 'xitcoin-testnet-pq-1',
   chainName: 'Xitcoin Public Testnet',
   coinDenom: 'XTC',
   coinMinimalDenom: 'axtc',

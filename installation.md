@@ -38,8 +38,8 @@ output is written to `dist/`.
 Before publishing a build, verify:
 
 - public network name: `Xitcoin Public Testnet`;
-- Cosmos chain ID: `xitcoin-testnet-v2-1`;
-- EVM chain ID: `101089` (`0x18ae1`);
+- Cosmos chain ID: `xitcoin-testnet-pq-1`;
+- EVM chain ID: `101090` (`0x18ae2`);
 - native asset: XTC, base denomination `axtc`, 18 decimals;
 - faucet amount: exactly 10 XTC per accepted request;
 - faucet endpoint: `/faucet-api`.
@@ -100,7 +100,7 @@ Run the Blockscout read-only verification:
 ./scripts/verify-blockscout-production.sh
 ```
 
-A healthy deployment reports `xitcoin-testnet-v2-1`, EVM chain ID `0x18ae1`,
+A healthy deployment reports `xitcoin-testnet-pq-1`, EVM chain ID `0x18ae2`,
 advancing block heights, `catching_up: false`, complete Blockscout indexing and
 a funded faucet claim amount of 10 XTC.
 
