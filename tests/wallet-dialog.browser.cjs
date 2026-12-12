@@ -159,7 +159,10 @@ const reports = [];
             record.blocked.push({ url, method: request.method() });
             return route.abort();
           }
-          if (url.startsWith('https://rpc-testnet.xitchain.com')) {
+          if (
+            url.startsWith('https://rpc-testnet.xitchain.com') ||
+            /^https:\/\/(rpc|api)-testnet-pq\.xitchain\.com\//.test(url)
+          ) {
             const response = await route.fetch();
             return route.fulfill({
               response,
