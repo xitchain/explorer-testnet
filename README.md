@@ -26,6 +26,7 @@ The initial Cosmos explorer source import is based on Ping Explorer commit
 small and isolated:
 
 - `chains/testnet/xitcoin-testnet.json` defines the network endpoints and asset;
+- `chains/testnet/xitcoin-testnet-pq.json` adds the Xitchain PQ Testnet (`xitcoin-testnet-pq-1`, ML-DSA-65 validators), served at <https://explorer-testnet-pq.xitchain.com> with its faucet behind `/faucet-api-pq`;
 - `src/modules/[chain]/faucet/XitcoinFaucet.vue` provides the Xitcoin faucet UI;
 - `/faucet-api` is a same-origin reverse proxy to the separately operated faucet
   service;
