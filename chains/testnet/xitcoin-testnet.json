@@ -48,7 +48,11 @@
     "parameters",
     "consensus"
   ],
-  "keplr_features": [],
+  "keplr_features": [
+    "eth-address-gen",
+    "eth-key-sign",
+    "eth-secp256k1-cosmos"
+  ],
   "keplr_price_step": {
     "low": 7E-18,
     "average": 1E-17,
