@@ -25,6 +25,11 @@ test('wallet public name differs from route; unquoted testnet price is unavailab
   for(const x of [undefined,null,NaN,Infinity,-1,'0']) assert.equal(externalPrice(x),undefined);
   assert.equal(externalPrice(0),0);assert.equal(externalPrice(1.23),1.23);
 });
+test('Keplr derives the same account as MetaMask and signs with the key type of the chain', () => {
+  const c=JSON.parse(fs.readFileSync(new URL('../chains/testnet/xitcoin-testnet.json',import.meta.url)));
+  assert.equal(c.coin_type,'60');
+  assert.deepEqual(c.keplr_features,['eth-address-gen','eth-key-sign','eth-secp256k1-cosmos']);
+});
 test('wallet artwork fallback replaces a failed optional URL once',()=>{
   const img={src:'https://assets.leapwallet.io/fail.svg',alt:'',closest:s=>s==='ping-connect-wallet'};
   walletImageFallback(img);assert.equal(img.src,'/assets/wallets/fallback.svg');
