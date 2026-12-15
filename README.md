@@ -122,3 +122,15 @@ Backend **11.2.8**, the corrected frontend and public Stats passed targeted
 explorer acceptance. [Current Blockscout operations](docs/blockscout.md)
 supersede the earlier deployment instructions. This does not renew global
 testnet, faucet, bridge or wallet-integration acceptance.
+
+## Programs served with the explorer
+
+Pages only run programs served from the explorer's own address; the content
+security policy in `index.html` refuses any other. The wallet widget
+(`@ping-pub/widget` 0.3.12) is copied to `public/vendor` by
+`node scripts/vendor-wallet-widget.mjs`, which checks the fingerprint of the
+published package. Only the addresses of the wallet pictures are changed. The
+Inter font and the pictures are served from here too.
+
+The widget weighs 10 MB before compression: the web server must compress
+JavaScript and CSS.

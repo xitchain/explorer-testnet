@@ -145,10 +145,6 @@ const params = computed(() => {
   display: none !important;
 }
 
-ping-connect-wallet img[src*='assets.leapwallet.io'] {
-  content: url('/assets/wallets/fallback.svg');
-}
-
 ping-connect-wallet .modal-box {
   border: 1px solid rgba(166, 173, 186, 0.35);
   box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.7);
