@@ -277,6 +277,9 @@ const reports = [];
           const dialog = page.getByRole('dialog', { name: type, exact: true });
           await dialog.waitFor();
           await page.waitForTimeout(1200);
+          await dialog
+            .getByText('Loading Xitcoin balances and validators')
+            .waitFor({ state: 'hidden', timeout: 15000 });
           await assert.equal(
             await dialog
               .locator('[data-chain-id]')
@@ -312,14 +315,13 @@ const reports = [];
             ].includes(scenario)
           ) {
             if (type === 'Delegate') {
-              const options = await dialog
-                .locator('select option')
-                .allTextContents();
+              // The validators arrive after the dialog.
               for (const name of ['Atlas', 'Borealis', 'Meridian', 'Zenith'])
-                assert.ok(
-                  options.some((x) => x.includes(name)),
-                  name
-                );
+                await dialog
+                  .locator('select option', { hasText: name })
+                  .first()
+                  .waitFor({ state: 'attached', timeout: 15000 })
+                  .catch(() => assert.fail(name));
             }
             if (scenario === 'no-wallet') {
               assert.match(text, /No wallet connected/);
