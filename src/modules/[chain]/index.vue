@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { isTestnet, isXitcoinChain } from '@/libs/xitcoinNetwork';
 import { MdPreview as MdEditor } from 'md-editor-v3';
 import PriceMarketChart from '@/components/charts/PriceMarketChart.vue';
 
@@ -127,7 +128,7 @@ const amount = computed({
 
 <template>
   <div>
-    <p v-if="blockchain.chainName === 'xitcoin-testnet'" class="bg-base-100 rounded p-4 mb-4">Market price: Unavailable. XTC is a testnet token on this network and has no verified market listing.</p>
+    <p v-if="isTestnet && isXitcoinChain(blockchain.chainName)" class="bg-base-100 rounded p-4 mb-4">Market price: Unavailable. XTC is a testnet token on this network and has no verified market listing.</p>
     <div v-if="coinInfo && coinInfo.name" class="bg-base-100 rounded shadow">
       <div class="grid grid-cols-2 md:grid-cols-3 p-4">
         <div class="col-span-2 md:col-span-1">
@@ -451,8 +452,8 @@ const amount = computed({
         </table>
       </div>
 
-      <div class="grid gap-4 px-4 pb-6 mt-4" :class="blockchain.chainName === 'xitcoin-testnet' ? 'grid-cols-2' : 'grid-cols-3'">
-        <label v-if="blockchain.chainName !== 'xitcoin-testnet'" for="PingTokenConvert" class="btn btn-primary text-white">{{ $t('index.btn_swap') }}</label>
+      <div class="grid gap-4 px-4 pb-6 mt-4" :class="isXitcoinChain(blockchain.chainName) ? 'grid-cols-2' : 'grid-cols-3'">
+        <label v-if="!isXitcoinChain(blockchain.chainName)" for="PingTokenConvert" class="btn btn-primary text-white">{{ $t('index.btn_swap') }}</label>
         <button type="button" class="btn !bg-yes !border-yes text-white" @click="dialog.open('send', {}, updateState)">{{
           $t('account.btn_send')
         }}</button>
@@ -466,7 +467,7 @@ const amount = computed({
         }}</RouterLink>
       </div>
       <Teleport to="body">
-        <ping-token-convert v-if="blockchain.chainName !== 'xitcoin-testnet'"
+        <ping-token-convert v-if="!isXitcoinChain(blockchain.chainName)"
           :chain-name="blockchain?.current?.prettyName"
           :endpoint="blockchain?.endpoint?.address"
           :hd-path="walletStore?.connectedWallet?.hdPath"

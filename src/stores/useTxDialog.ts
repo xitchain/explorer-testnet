@@ -1,3 +1,4 @@
+import { isXitcoinChain } from '@/libs/xitcoinNetwork';
 import { defineStore } from 'pinia';
 import { openTransactionDialog } from '@/libs/transactionDialog';
 import { useWalletStore } from './useWalletStore';
@@ -55,7 +56,7 @@ export const useTxDialog = defineStore('txDialogStore', {
       } else {
         CALLBACK = undefined;
       }
-      if (this.blockchain.chainName === 'xitcoin-testnet' && ['send', 'delegate'].includes(type)) {
+      if (isXitcoinChain(this.blockchain.chainName) && ['send', 'delegate'].includes(type)) {
         this.openSequence++;
       } else {
         await openTransactionDialog(type);

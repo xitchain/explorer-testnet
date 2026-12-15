@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { isXitcoinChain } from '@/libs/xitcoinNetwork';
 import { useBaseStore, useBlockchain, useFormatter, useMintStore, useStakingStore, useTxDialog } from '@/stores';
 import { computed } from '@vue/reactivity';
 import { onMounted, ref } from 'vue';
@@ -199,7 +200,7 @@ const loadAvatars = () => {
 };
 
 const logo = (identity?: string) => {
-  if (chainStore.chainName === 'xitcoin-testnet') return '/assets/validator-fallback.svg';
+  if (isXitcoinChain(chainStore.chainName)) return '/assets/validator-fallback.svg';
   if (!identity || !avatars.value[identity]) return '';
   const url = avatars.value[identity] || '';
   return url.startsWith('http') ? url : `https://s3.amazonaws.com/keybase_processed_uploads/${url}`;

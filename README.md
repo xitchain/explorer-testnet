@@ -25,12 +25,12 @@ The initial Cosmos explorer source import is based on Ping Explorer commit
 `ca4adc028c796bd076a756544497aa391808f805`. Xitcoin-specific behavior is kept
 small and isolated:
 
-- `chains/testnet/xitcoin-testnet.json` defines the network endpoints and asset;
+- `chains/testnet/xitcoin-testnet.json` and `chains/mainnet/xitchain.json` define
+  the endpoints and asset of each network;
+- `src/libs/xitcoinNetwork.ts` pins the network a build serves;
 - `src/modules/[chain]/faucet/XitcoinFaucet.vue` provides the Xitcoin faucet UI;
 - `/faucet-api` is a same-origin reverse proxy to the separately operated faucet
-  service;
-- `blockscout/xitcoin-compose.override.yml` records the canonical public
-  Blockscout settings without containing host credentials or private keys.
+  service.
 
 The faucet extension does not mint tokens. It requests transfers from the
 finite funded testnet faucet account and enforces the server-side address and IP
@@ -52,6 +52,16 @@ yarn build
 
 `yarn build` runs the TypeScript check and the production Vite build. The same
 commands run in GitHub Actions for every change to `main` and every pull request.
+
+A build serves one network, the testnet unless told otherwise:
+
+```bash
+VITE_XITCOIN_NETWORK=mainnet yarn build
+```
+
+The mainnet is not open and its addresses do not answer yet, so a mainnet build
+is only useful for tests.
+
 See [installation.md](installation.md) for the complete local and production
 verification workflow.
 
@@ -79,13 +89,11 @@ Operational references:
 
 `scripts/deploy-production.sh` deploys only the Ping-based Cosmos explorer. It
 requires an explicit `EXPECTED_COMMIT`, builds that exact source commit,
-validates the network and faucet configuration, installs a timestamped release,
-updates the same-origin faucet proxy and switches the active Nginx symlink
-atomically. A failed validation restores the previous site and Nginx
-configuration.
+validates the network and faucet configuration, installs a timestamped release
+and switches the active Nginx symlink atomically. A failed validation restores
+the previous site. The Nginx configuration itself is never changed.
 
-Blockscout is operated as a separate Compose application. Its canonical
-Xitcoin-specific settings and verification procedure are documented in
+Blockscout is operated as a separate Compose application. See
 [docs/blockscout.md](docs/blockscout.md).
 
 Neither deployment procedure restarts blockchain services or submits

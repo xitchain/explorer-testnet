@@ -3,8 +3,8 @@ set -Eeuo pipefail
 
 EXPLORER_URL="${EXPLORER_URL:-https://evm-explorer-testnet.xitchain.com}"
 RPC_URL="${RPC_URL:-https://evm-rpc-testnet.xitchain.com}"
-EXPECTED_CHAIN_ID="0x18ae1"
-REFERENCE_TX="0x68a63b7033d911c768ea3717f2678813c018d4aaddbcf4746ac42f23c62b2597"
+EXPECTED_CHAIN_ID="0x18ae2"
+REFERENCE_TX="0x48e70b1f2a12cb85d2269d6bbcdff134324e7a2f48cec82137c56838ab915450"
 
 fail() {
   echo "[FAIL] $*" >&2

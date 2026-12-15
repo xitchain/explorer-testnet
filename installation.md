@@ -61,14 +61,12 @@ The deployment workflow:
 7. switches the active Nginx symlink atomically.
 
 If a validation fails after activation begins, the script restores the previous
-release and Nginx configuration automatically.
+release automatically.
 
 ## EVM explorer deployment
 
-Blockscout is deployed independently from the Ping frontend. Its canonical
-Xitcoin-specific Compose values live in
-`blockscout/xitcoin-compose.override.yml`. Operational deployment, rollback and
-verification are documented in [docs/blockscout.md](docs/blockscout.md).
+Blockscout is deployed independently from the Ping frontend, from its own
+repository. See [docs/blockscout.md](docs/blockscout.md).
 
 The important invariants are:
 

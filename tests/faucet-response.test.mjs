@@ -30,6 +30,7 @@ test('actual component handles 202, legacy response and network ambiguity withou
       '@/stores': { useBlockchain: () => ({ chainName: 'xitcoin-testnet', current: { bech32Prefix: 'xtc', faucet: { endpoint: '/synthetic-faucet' } } }) },
       'vue-i18n': { useI18n: () => ({ t: key => key }) },
       '@/libs/faucetResponse': { faucetResponse },
+      '@/libs/xitcoinNetwork': { NETWORK: { chainId: 'xitcoin-testnet-pq-1' } },
     };
     const exports = {};
     const context = { exports, require: name => { assert.ok(name in modules, name); return modules[name]; }, fetch: async (url, options) => {

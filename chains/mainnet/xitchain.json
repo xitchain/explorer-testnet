@@ -1,0 +1,61 @@
+{
+  "chain_name": "xitchain",
+  "registry_name": "Xitchain",
+  "network_type": "mainnet",
+  "api": [
+    {
+      "address": "https://api.xitchain.com",
+      "provider": "Xitcoin"
+    }
+  ],
+  "rpc": [
+    {
+      "address": "https://rpc.xitchain.com",
+      "provider": "Xitcoin"
+    }
+  ],
+  "grpc": [
+    {
+      "address": "grpc.xitchain.com:443",
+      "provider": "Xitcoin"
+    }
+  ],
+  "coingecko": "",
+  "snapshot_provider": "",
+  "sdk_version": "0.55.2",
+  "coin_type": "60",
+  "min_tx_fee": "1",
+  "addr_prefix": "xtc",
+  "consensus_prefix": "xtcvalcons",
+  "logo": "https://explorer.xitchain.com/assets/xitcoin-logo.png",
+  "assets": [
+    {
+      "base": "axtc",
+      "symbol": "XTC",
+      "exponent": "18",
+      "coingecko_id": "",
+      "logo": "https://explorer.xitchain.com/assets/xitcoin-logo.png"
+    }
+  ],
+  "features": [
+    "dashboard",
+    "governance",
+    "staking",
+    "blocks",
+    "tx",
+    "uptime",
+    "supply",
+    "parameters",
+    "consensus"
+  ],
+  "keplr_features": [
+    "eth-address-gen",
+    "eth-key-sign",
+    "eth-secp256k1-cosmos"
+  ],
+  "keplr_price_step": {
+    "low": 7E-18,
+    "average": 1E-17,
+    "high": 2E-17
+  }
+}

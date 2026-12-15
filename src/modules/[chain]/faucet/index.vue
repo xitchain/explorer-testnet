@@ -78,6 +78,7 @@ onMounted(() => {
 </script>
 <template>
   <XitcoinFaucet v-if="externalFaucet" />
+  <div v-else-if="!chainStore.current?.faucet" class="bg-base-100 rounded p-4">There is no faucet on this network.</div>
   <div v-else>
     <div class="flex flex-col items-center justify-center mb-6 mt-14 gap-4">
       <img v-if="chainStore.current?.logo" :src="`${chainStore.current?.logo}`" class="w-16 rounded-md" />

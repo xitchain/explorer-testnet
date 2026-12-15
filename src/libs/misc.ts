@@ -1,3 +1,4 @@
+import { isXitcoinChain } from './xitcoinNetwork.ts';
 import { sha256 } from '@cosmjs/crypto';
 import { toHex } from '@cosmjs/encoding';
 
@@ -17,7 +18,7 @@ export function hashTx(raw: Uint8Array) {
 
 export function publicValidatorMoniker(moniker?: string, chainName?: string) {
   if (!moniker) return '';
-  if (chainName === 'xitcoin-testnet') {
+  if (isXitcoinChain(chainName)) {
     return moniker.replace(/^Xitcoin Testnet V2\s+/i, 'Xitcoin ');
   }
   return moniker;
