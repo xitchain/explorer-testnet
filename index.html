@@ -12,7 +12,7 @@
     <link rel="stylesheet" type="text/css" href="/loader.css?v=20260901-1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://cdn.jsdelivr.net https://*.ping.pub; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; img-src 'self' data: https:; connect-src 'self' https: http: data:; frame-src 'self' https://wallet.keplr.app; font-src 'self' data: https://fonts.gstatic.com;"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https: http: data:; frame-src 'self' https://wallet.keplr.app; font-src 'self' data:;"
     />
   </head>
   <body>
@@ -29,11 +29,6 @@
       </div>
     </div>
     <script type="module" src="/src/main.ts"></script>
-    <script
-      type="module"
-      src="https://cdn.jsdelivr.net/npm/@ping-pub/widget@0.3.12/dist/widget.min.js"
-      integrity="sha384-qKDWL/dPjkTzqn43/+vE52grvtXBgPxy7lPW+vxnjpOn9zJuHiu4DJ2TR3FrlPB5"
-      crossorigin="anonymous"
-    ></script>
+    <script type="module" src="/vendor/ping-widget-0.3.12/widget.js"></script>
   </body>
 </html>

@@ -12,6 +12,8 @@ const { MsgSend } = require(
 const { MsgDelegate } = require(
   repo + '/node_modules/cosmjs-types/cosmos/staking/v1beta1/tx'
 );
+// Evaluated rather than added as a script tag, which the page policy refuses.
+const axeSource = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const out = process.env.EVIDENCE_DIR || repo + '/.browser-results';
 fs.mkdirSync(out, { recursive: true });
 const fixtures = __dirname + '/fixtures/wallet-dialog';
@@ -260,7 +262,7 @@ const reports = [];
         await page.waitForTimeout(1800);
         armed = true;
         if (scenario === 'light') {
-          await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
+          await page.evaluate(axeSource);
           await page.waitForTimeout(600);
           const violations = await page.evaluate(async () =>
             (await axe.run(document, { runOnly: ['color-contrast'] })).violations
@@ -371,9 +373,7 @@ const reports = [];
               true
             );
           }
-          await page.addScriptTag({
-            path: require.resolve('axe-core/axe.min.js'),
-          });
+          await page.evaluate(axeSource);
           const accessibility = await page.evaluate(
             async () =>
               (
@@ -427,7 +427,7 @@ const reports = [];
             });
             await page.getByRole('button', { name: 'Change color theme' }).waitFor();
             await page.waitForTimeout(1800);
-            await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') });
+            await page.evaluate(axeSource);
             const violations = await page.evaluate(async () =>
               (await axe.run(document, { runOnly: ['color-contrast'] })).violations
                 .map((v) => ({ id: v.id, targets: v.nodes.map((n) => n.target) }))
