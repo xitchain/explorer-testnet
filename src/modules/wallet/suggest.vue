@@ -1,6 +1,7 @@
 <script setup lang="ts">
+import { NETWORK, evmWalletParameters, isTestnet, isXitcoinChain } from '@/libs/xitcoinNetwork';
 import { walletPublicName } from '@/libs/explorerPresentation';
-import { computed, onMounted, ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import {
   useDashboard,
   useBlockchain,
@@ -11,56 +12,20 @@ import { CosmosRestClient } from '@/libs/client';
 
 const error = ref('');
 const conf = ref('');
-const pageRevision = 'xitcoin-testnet-wallet-helper-v3';
+const pageRevision = 'xitcoin-wallet-helper-v4';
 const dashboard = useDashboard();
 const selected = ref({} as ChainConfig);
 const wallet = ref('keplr');
-const network = ref(NetworkType.Testnet);
-const mainnet = ref([] as ChainConfig[]);
-const testnet = ref([] as ChainConfig[]);
-const chains = computed(() => {
-  return network.value === NetworkType.Mainnet ? mainnet.value : testnet.value;
-});
+const chains = ref([] as ChainConfig[]);
 
+// A build serves one network: only that network is offered to wallets.
 onMounted(async () => {
-  const chainStore = useBlockchain();
-  const [mainnetConfig, testnetConfig] = await Promise.all([
-    dashboard.loadLocalConfig(NetworkType.Mainnet),
-    dashboard.loadLocalConfig(NetworkType.Testnet),
-  ]);
-
-  mainnet.value = Object.values<ChainConfig>(mainnetConfig).filter((chain) =>
-    chain.chainName.toLowerCase().includes('xitcoin')
-  );
-  testnet.value = Object.values<ChainConfig>(testnetConfig).filter((chain) =>
-    chain.chainName.toLowerCase().includes('xitcoin')
-  );
-
-  const current = chainStore.current;
-  const currentTestnet = current && testnet.value.find((chain) => chain.chainName === current.chainName);
-  const currentMainnet = current && mainnet.value.find((chain) => chain.chainName === current.chainName);
-
-  if (currentTestnet) {
-    network.value = NetworkType.Testnet;
-    selected.value = currentTestnet;
-  } else if (currentMainnet) {
-    network.value = NetworkType.Mainnet;
-    selected.value = currentMainnet;
-  } else if (testnet.value.length > 0) {
-    network.value = NetworkType.Testnet;
-    selected.value = testnet.value[0];
-  } else if (mainnet.value.length > 0) {
-    network.value = NetworkType.Mainnet;
-    selected.value = mainnet.value[0];
-  }
-
+  const config = await dashboard.loadLocalConfig(isTestnet ? NetworkType.Testnet : NetworkType.Mainnet);
+  chains.value = Object.values<ChainConfig>(config);
+  const current = useBlockchain().current;
+  selected.value = chains.value.find((chain) => chain.chainName === current?.chainName) || chains.value[0] || ({} as ChainConfig);
   await onchange();
 });
-
-async function changeNetwork() {
-  selected.value = chains.value[0] || ({} as ChainConfig);
-  await onchange();
-}
 
 async function onchange() {
   error.value = '';
@@ -141,21 +106,7 @@ async function initParamsForKeplr() {
 }
 
 function initParamsForMetamask() {
-  conf.value = JSON.stringify(
-    {
-      chainId: '0x18ae2',
-      chainName: 'Xitcoin Public Testnet',
-      nativeCurrency: {
-        name: 'Xitcoin',
-        symbol: 'XTC',
-        decimals: 18,
-      },
-      rpcUrls: ['https://evm-rpc-testnet.xitchain.com'],
-      blockExplorerUrls: ['https://evm-explorer-testnet.xitchain.com'],
-    },
-    null,
-    '\t'
-  );
+  conf.value = JSON.stringify(evmWalletParameters(), null, '\t');
 }
 
 async function suggest() {
@@ -202,15 +153,7 @@ async function suggest() {
 
 <template>
   <div :data-revision="pageRevision" class="rounded bg-base-100 p-4 text-center">
-    <div class="grid grid-cols-1 gap-4 text-left md:grid-cols-2">
-      <label class="form-control w-full">
-        <span class="label-text mb-2">Network</span>
-        <select v-model="network" class="select select-bordered w-full" @change="changeNetwork">
-          <option v-if="mainnet.length" :value="NetworkType.Mainnet">Mainnet</option>
-          <option :value="NetworkType.Testnet">Testnet</option>
-        </select>
-      </label>
-
+    <div class="grid grid-cols-1 gap-4 text-left">
       <label class="form-control w-full">
         <span class="label-text mb-2">Chain</span>
         <select v-model="selected" class="select select-bordered w-full" @change="onchange">
@@ -232,7 +175,7 @@ async function suggest() {
       </label>
     </div>
 
-    <p class="mt-4 text-left" v-if="selected.chainName === 'xitcoin-testnet'">Cosmos chain ID: <strong>xitcoin-testnet-pq-1</strong>. EVM chain ID: <strong>101090</strong>. Explorer route: <code>xitcoin-testnet</code>.</p>
+    <p class="mt-4 text-left" v-if="isXitcoinChain(selected.chainName)">Cosmos chain ID: <strong>{{ NETWORK.chainId }}</strong>. EVM chain ID: <strong>{{ NETWORK.evmChainId }}</strong>. Explorer route: <code>{{ NETWORK.route }}</code>.</p>
     <div class="text-main mt-5">
       <textarea aria-label="Wallet network parameters" v-model="conf" class="textarea textarea-bordered w-full font-mono text-sm" rows="15" readonly></textarea>
     </div>
@@ -248,7 +191,7 @@ async function suggest() {
         @click="suggest"
       >
         <span v-if="wallet === 'keplr'">Suggest {{ selected.prettyName || selected.chainName }} to Keplr</span>
-        <span v-else>Add Xitcoin Public Testnet to Metamask</span>
+        <span v-else>Add {{ NETWORK.name }} to Metamask</span>
       </button>
 
       <div class="mt-4 text-sm text-base-content/70">
@@ -256,7 +199,7 @@ async function suggest() {
           If the chain is not officially supported by Keplr, submit these parameters to enable it.
         </span>
         <span v-else>
-          Add the Xitcoin EVM network (chain ID 101090) to Metamask.
+          Add the Xitcoin EVM network (chain ID {{ NETWORK.evmChainId }}) to Metamask.
         </span>
       </div>
     </div>

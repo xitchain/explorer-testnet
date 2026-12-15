@@ -1,3 +1,4 @@
+import { isXitcoinChain } from '@/libs/xitcoinNetwork';
 import { defineStore } from 'pinia';
 import { useBlockchain } from './useBlockchain';
 
@@ -57,7 +58,7 @@ export const useStakingStore = defineStore('stakingStore', {
       return await this.fetchParams();
     },
     async keybase(identity: string) {
-      if (this.blockchain.chainName === 'xitcoin-testnet') return { them: [] };
+      if (isXitcoinChain(this.blockchain.chainName)) return { them: [] };
       return get(`https://keybase.io/_/api/1.0/user/lookup.json?key_suffix=${identity}&fields=pictures`);
     },
     async fetchParams() {

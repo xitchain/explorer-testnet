@@ -50,6 +50,12 @@ jobs:
         env:
           NODE_OPTIONS: --max_old_space_size=4096
 
+      - name: Build the mainnet version
+        run: yarn vite build --outDir "$RUNNER_TEMP/mainnet" --emptyOutDir
+        env:
+          VITE_XITCOIN_NETWORK: mainnet
+          NODE_OPTIONS: --max_old_space_size=4096
+
       - name: Audit locked dependencies
         run: node scripts/audit-locked.mjs
 

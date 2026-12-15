@@ -1,13 +1,14 @@
 import { fromBech32 } from '@cosmjs/encoding';
+import { NETWORK } from './xitcoinNetwork.ts';
 
 export const XITCOIN = Object.freeze({
-  chainId: 'xitcoin-testnet-pq-1',
-  chainName: 'Xitcoin Public Testnet',
+  chainId: NETWORK.chainId,
+  chainName: NETWORK.name,
   coinDenom: 'XTC',
   coinMinimalDenom: 'axtc',
   coinDecimals: 18,
-  rest: 'https://api-testnet.xitchain.com',
-  rpc: 'https://rpc-testnet.xitchain.com',
+  rest: NETWORK.rest,
+  rpc: NETWORK.rpc,
 });
 
 export function validAddress(value: string, prefix = 'xtc') {

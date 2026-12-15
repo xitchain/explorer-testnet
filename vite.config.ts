@@ -1,6 +1,6 @@
 import { fileURLToPath, URL } from 'node:url';
 
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import vueJsx from '@vitejs/plugin-vue-jsx';
 import DefineOptions from 'unplugin-vue-define-options/vite';
@@ -8,45 +8,74 @@ import AutoImport from 'unplugin-auto-import/vite';
 import Pages from 'vite-plugin-pages';
 
 import VueI18nPlugin from '@intlify/unplugin-vue-i18n/vite';
+import { pageDescription, selectNetwork } from './src/libs/xitcoinNetwork';
 
-export default defineConfig({
-  build: {
-    // Retain property-definition calls used by CosmJS polyfills.
-    rollupOptions: { treeshake: { annotations: false } },
-  },
-  define: {
-    'process.env': {},
-  },
-  plugins: [
-    vue({
-      template: {
-        compilerOptions: {
-          isCustomElement: (tag) => ['ping-connect-wallet', 'ping-token-convert', 'ping-tx-dialog'].includes(tag),
-        },
-      },
-    }),
-    vueJsx(),
-    Pages({
-      dirs: ['./src/modules', './src/pages'],
-      exclude: ['**/*.ts'], // only load .vue as modules
-    }),
-    AutoImport({
-      imports: ['vue', 'vue-router', '@vueuse/core', '@vueuse/math', 'vue-i18n', 'pinia'],
-      vueTemplate: true,
-    }),
-    VueI18nPlugin({
-      runtimeOnly: true,
-      compositionOnly: true,
-      include: [fileURLToPath(new URL('./src/plugins/i18n/locales/**', import.meta.url))],
-    }),
-    DefineOptions(),
-  ],
-  resolve: {
-    alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
+export default defineConfig(({ mode }) => {
+  const network = selectNetwork(
+    loadEnv(mode, process.cwd(), 'VITE_').VITE_XITCOIN_NETWORK
+  );
+  return {
+    build: {
+      // Retain property-definition calls used by CosmJS polyfills.
+      rollupOptions: { treeshake: { annotations: false } },
     },
-  },
-  optimizeDeps: {
-    entries: ['./src/**/*.vue'],
-  },
+    define: {
+      'process.env': {},
+    },
+    plugins: [
+      {
+        name: 'xitcoin-network-page',
+        transformIndexHtml: (html: string) =>
+          html
+            .replaceAll('%XITCOIN_TITLE%', `${network.name} Explorer`)
+            .replaceAll('%XITCOIN_DESCRIPTION%', pageDescription(network)),
+      },
+      vue({
+        template: {
+          compilerOptions: {
+            isCustomElement: (tag) =>
+              [
+                'ping-connect-wallet',
+                'ping-token-convert',
+                'ping-tx-dialog',
+              ].includes(tag),
+          },
+        },
+      }),
+      vueJsx(),
+      Pages({
+        dirs: ['./src/modules', './src/pages'],
+        exclude: ['**/*.ts'], // only load .vue as modules
+      }),
+      AutoImport({
+        imports: [
+          'vue',
+          'vue-router',
+          '@vueuse/core',
+          '@vueuse/math',
+          'vue-i18n',
+          'pinia',
+        ],
+        vueTemplate: true,
+      }),
+      VueI18nPlugin({
+        runtimeOnly: true,
+        compositionOnly: true,
+        include: [
+          fileURLToPath(
+            new URL('./src/plugins/i18n/locales/**', import.meta.url)
+          ),
+        ],
+      }),
+      DefineOptions(),
+    ],
+    resolve: {
+      alias: {
+        '@': fileURLToPath(new URL('./src', import.meta.url)),
+      },
+    },
+    optimizeDeps: {
+      entries: ['./src/**/*.vue'],
+    },
+  };
 });

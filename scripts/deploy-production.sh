@@ -7,12 +7,10 @@ RELEASES='/var/www/xitcoin-testnet-explorer-releases'
 STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
 RELEASE="$RELEASES/${STAMP}-ping-standard"
 WORK="$(mktemp -d /var/tmp/xitcoin-explorer-build.XXXXXX)"
-BACKUP_DIR="/var/backups/xitcoin-explorer/$STAMP"
-CONF='/etc/nginx/conf.d/xitcoin-explorer-testnet.conf'
+CONF='/etc/nginx/conf.d/xitchain-explorers.conf'
 ACTIVE='/var/www/xitcoin-testnet-explorer'
-FAUCET_ENV='/etc/xitcoin-testnet/faucet-v2.env'
+RPC_STATUS_URL='https://rpc-testnet.xitchain.com/status'
 ACTIVATED=0
-NGINX_CHANGED=0
 
 cleanup() {
   rm -rf -- "$WORK"
@@ -28,16 +26,17 @@ fail() {
   fail 'EXPECTED_COMMIT IS MISSING OR INVALID'
 
 test -f "$CONF" || fail "NGINX CONFIGURATION IS MISSING: $CONF"
-grep -Eq 'server_name[[:space:]]+explorer-testnet\.xitcoin\.org;' "$CONF" ||
+grep -Eq 'server_name[[:space:]]+explorer-testnet\.xitchain\.com;' "$CONF" ||
   fail "DOMAIN IS MISSING FROM THE NGINX CONFIGURATION"
 grep -Eq 'root[[:space:]]+/var/www/xitcoin-testnet-explorer;' "$CONF" ||
   fail "UNEXPECTED NGINX ROOT"
+grep -q 'location ^~ /faucet-api/' "$CONF" ||
+  fail "FAUCET PROXY IS MISSING FROM THE NGINX CONFIGURATION"
 test -L "$ACTIVE" || fail "ACTIVE SYMLINK IS MISSING: $ACTIVE"
 OLD_TARGET="$(readlink -f "$ACTIVE")"
 test -d "$OLD_TARGET" || fail "ACTIVE RELEASE WAS NOT FOUND: $OLD_TARGET"
 
-mkdir -p "$BACKUP_DIR" "$RELEASES"
-cp -a "$CONF" "$BACKUP_DIR/nginx.conf.before"
+mkdir -p "$RELEASES"
 
 rollback() {
   status=$?
@@ -50,12 +49,6 @@ rollback() {
   if test "$ACTIVATED" -eq 1; then
     ln -s "$OLD_TARGET" "${ACTIVE}.rollback"
     mv -Tf "${ACTIVE}.rollback" "$ACTIVE"
-  fi
-
-  if test "$NGINX_CHANGED" -eq 1; then
-    cp -a "$BACKUP_DIR/nginx.conf.before" "$CONF"
-    nginx -t
-    systemctl reload nginx
   fi
 
   echo '[ROLLBACK COMPLETED]'
@@ -91,7 +84,7 @@ jq -e '
   --exclude='yarn.lock'
 
 corepack yarn install --frozen-lockfile --ignore-engines
-corepack yarn build
+VITE_XITCOIN_NETWORK=testnet corepack yarn build
 
 test -s dist/index.html
 test -d dist/assets
@@ -108,42 +101,9 @@ fi
 
 chmod -R a=rX "$RELEASE"
 
-if ! grep -q 'XITCOIN_FAUCET_PROXY' "$CONF"; then
-  python3 - "$CONF" <<'PY'
-from pathlib import Path
-import sys
-
-path = Path(sys.argv[1])
-text = path.read_text()
-needle = "location / {"
-if text.count(needle) != 1:
-    raise SystemExit("[FAIL] location / BLOCK IS NOT UNIQUE")
-
-proxy = """# XITCOIN_FAUCET_PROXY
-    location ^~ /faucet-api/ {
-        proxy_pass http://127.0.0.1:18090/;
-        proxy_http_version 1.1;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_set_header X-Forwarded-Host $host;
-    }
-
-    """
-path.write_text(text.replace(needle, proxy + needle, 1))
-PY
-  NGINX_CHANGED=1
-fi
-
-nginx -t
-
 ln -s "$RELEASE" "${ACTIVE}.next"
 mv -Tf "${ACTIVE}.next" "$ACTIVE"
 ACTIVATED=1
-
-systemctl reload nginx
-sleep 3
 
 HTML="$(
   curl -kfsS --max-time 15 \
@@ -186,11 +146,6 @@ do
   test "$code" = '200'
   echo "[OK] HTTP 200: $route"
 done
-
-test -r "$FAUCET_ENV" || fail "FAUCET CONFIGURATION IS MISSING: $FAUCET_ENV"
-RPC_NODE="$(sed -n 's/^RPC_NODE=//p' "$FAUCET_ENV" | tail -n 1)"
-test -n "$RPC_NODE" || fail "RPC_NODE IS MISSING FROM THE FAUCET CONFIGURATION"
-RPC_STATUS_URL="${RPC_NODE/tcp:\/\//http://}/status"
 
 RPC_BEFORE="$(curl -fsS --max-time 10 "$RPC_STATUS_URL")"
 HEIGHT_BEFORE="$(jq -er '.result.sync_info.latest_block_height | tonumber' <<<"$RPC_BEFORE")"

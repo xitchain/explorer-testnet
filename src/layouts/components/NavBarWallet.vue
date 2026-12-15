@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { isXitcoinChain } from '@/libs/xitcoinNetwork';
 import { useRoute } from 'vue-router';
 import { useBaseStore, useBlockchain, useWalletStore, useStorageStore } from '@/stores';
 import { Icon } from '@iconify/vue';
@@ -128,7 +129,7 @@ const params = computed(() => {
   </div>
   <Teleport to="body">
     <ping-connect-wallet
-      :chain-id="chainStore.chainName === 'xitcoin-testnet' ? XITCOIN.chainId : baseStore.currentChainId"
+      :chain-id="isXitcoinChain(chainStore.chainName) ? XITCOIN.chainId : baseStore.currentChainId"
       :hd-path="chainStore.defaultHDPath"
       :addr-prefix="chainStore.current?.bech32Prefix || 'xtc'"
       @connect="walletStateChange"

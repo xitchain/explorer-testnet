@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { isXitcoinChain } from '@/libs/xitcoinNetwork';
 import { parseCoins } from '@cosmjs/stargate';
 import {
   useBankStore,
@@ -127,7 +128,7 @@ const contact = computed(() =>
 );
 
 const logo = (identity?: string) => {
-  if (blockchain.chainName === 'xitcoin-testnet') return '/assets/validator-fallback.svg';
+  if (isXitcoinChain(blockchain.chainName)) return '/assets/validator-fallback.svg';
   if (!identity) return '';
   const url = avatars.value[identity] || '';
   return url.startsWith('http')

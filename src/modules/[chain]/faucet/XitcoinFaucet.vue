@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { NETWORK } from '@/libs/xitcoinNetwork';
 import { computed, onMounted, ref } from 'vue';
 import { fromBech32, fromHex, toBech32 } from '@cosmjs/encoding';
 import { useBlockchain } from '@/stores';
@@ -51,7 +52,7 @@ async function refreshHealth() {
   const response = await fetch(`${endpoint.value}/healthz`);
   if (!response.ok) throw new Error('health_unavailable');
   const result: HealthResponse = await response.json();
-  if (result.status !== 'ok' || result.chain_id !== 'xitcoin-testnet-pq-1' || result.claim_amount_xtc !== '10') {
+  if (result.status !== 'ok' || result.chain_id !== NETWORK.chainId || result.claim_amount_xtc !== '10') {
     throw new Error('health_mismatch');
   }
   health.value = result;

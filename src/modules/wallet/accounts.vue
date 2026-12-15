@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { isXitcoinChain } from '@/libs/xitcoinNetwork';
 import { CosmosRestClient } from '@/libs/client';
 import { useBlockchain, useDashboard, useFormatter, useStorageStore, useWalletStore } from '@/stores';
 import type { CoinWithPrice, Delegation } from '@/types';
@@ -147,7 +148,7 @@ const connectedAccounts = computed(() => {
 });
 
 async function addConnectedWallet() {
-  const account = connectedAccounts.value.find((x) => x.chainName === 'xitcoin-testnet') || connectedAccounts.value[0];
+  const account = connectedAccounts.value.find((x) => isXitcoinChain(x.chainName)) || connectedAccounts.value[0];
   if (account) await addAddress(account);
 }
 

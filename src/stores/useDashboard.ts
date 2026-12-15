@@ -1,3 +1,4 @@
+import { isTestnet } from '@/libs/xitcoinNetwork';
 import { defineStore } from 'pinia';
 import { get } from '@/libs/http';
 import type { ChainConfig, DirectoryChainConfig, Endpoint, LocalChainConfig } from '@/types/chaindata';
@@ -203,9 +204,7 @@ export const useDashboard = defineStore('dashboard', {
       }
     },
     async loadingFromLocal() {
-      if (window.location.hostname.search('testnet') > -1) {
-        this.networkType = NetworkType.Testnet;
-      }
+      this.networkType = isTestnet ? NetworkType.Testnet : NetworkType.Mainnet;
       const source: Record<string, LocalChainConfig> =
         this.networkType === NetworkType.Mainnet
           ? import.meta.glob('../../chains/mainnet/*.json', { eager: true })

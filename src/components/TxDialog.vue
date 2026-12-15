@@ -1,11 +1,12 @@
 <script lang="ts" setup>
+import { isXitcoinChain } from '@/libs/xitcoinNetwork';
 import { useTxDialog, useBlockchain } from '@/stores';
 import XitcoinTxDialog from './XitcoinTxDialog.vue';
 const store = useTxDialog();
 const chainStore = useBlockchain();
 </script>
 <template>
-  <XitcoinTxDialog v-if="chainStore.chainName === 'xitcoin-testnet' && ['send', 'delegate'].includes(store.type)" />
+  <XitcoinTxDialog v-if="isXitcoinChain(chainStore.chainName) && ['send', 'delegate'].includes(store.type)" />
   <ping-tx-dialog v-else
     :type="store.type"
     :sender="store.sender"
