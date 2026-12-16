@@ -22,7 +22,11 @@ export function operatorAddressToAccount(operAddress?: string) {
 export function consensusPubkeyToHexAddress(consensusPubkey?: { '@type': string; key: string }) {
   if (!consensusPubkey) return '';
   let raw = '';
-  if (consensusPubkey['@type'] === '/cosmos.crypto.ed25519.PubKey') {
+  // same rule for both key types: the first 20 bytes of the SHA-256 of the key
+  if (
+    consensusPubkey['@type'] === '/cosmos.crypto.ed25519.PubKey' ||
+    consensusPubkey['@type'] === '/cosmos.crypto.mldsa65.PubKey'
+  ) {
     const pubkey = fromBase64(consensusPubkey.key);
     if (pubkey) return toHex(sha256(pubkey)).slice(0, 40).toUpperCase();
   }

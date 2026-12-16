@@ -23,12 +23,12 @@
     "links": "リンク"
   },
   "pages": {
-    "title": "Ping ダッシュボード",
+    "title": "Xitcoin Explorer",
     "title_all": "404",
     "tag": "ベータ",
     "tag_all": "ページが見つかりません",
-    "slogan": "Ping ダッシュボードは単なるエクスプローラーではなく、ウォレットなどもあります... 🛠",
-    "description": "Cosmos エコシステムブロックチェーン 🚀",
+    "slogan": "Xitchain テストネットのエクスプローラー：ブロック、バリデーター、投票",
+    "description": "ネットワーク",
     "search_placeholder": "チェーンを検索",
     "description_all": "お探しのページは見つかりませんでした。",
     "out_of_sync": "最新のブロックは ",
