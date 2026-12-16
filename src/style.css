@@ -113,3 +113,8 @@ html[data-theme='light'] .btn:disabled {
 html[data-theme='light'] .bg-gray-100 {
   background-color: #f6f3ee;
 }
+
+/* Selected entry of the menu: dark enough on its orange tint. */
+html[data-theme='light'] .\!text-primary {
+  color: #8a3f07 !important;
+}

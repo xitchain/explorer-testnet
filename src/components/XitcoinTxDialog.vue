@@ -407,8 +407,8 @@ select:disabled {
   opacity: 1 !important;
 }
 .btn-primary {
-  background: #b45309 !important;
-  color: #fff !important;
+  background: #f58804 !important;
+  color: #140e08 !important;
 }
 .btn:disabled {
   background: #d8d0c5 !important;
