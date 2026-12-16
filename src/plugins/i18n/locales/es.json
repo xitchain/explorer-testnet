@@ -23,7 +23,7 @@
     "links": "Enlaces"
   },
   "pages": {
-    "title": "Xitcoin Explorer",
+    "title": "Xitchain Explorer",
     "title_all": "404",
     "tag": "Beta",
     "tag_all": "Página no encontrada",
@@ -305,6 +305,6 @@
     "logo": "Logotipo", "token": "Token", "supply": "Suministro", "display_denom": "Unidad de visualización", "atomic_denom": "Unidad atómica"
   },
   "xitcoin_faucet": {
-    "title": "Faucet de Xitcoin Testnet", "intro": "Recibe 10 XTC para desarrollo y pruebas.", "address": "Dirección Xitcoin", "invalid_address": "Dirección Xitcoin no válida.", "request": "Solicitar 10 XTC", "checking": "Comprobando el estado del faucet…", "ready": "Faucet listo: {amount} XTC por solicitud.", "unavailable": "Faucet temporalmente no disponible.", "submitting": "Enviando solicitud…", "sent": "{amount} XTC enviados.", "refused": "Solicitud rechazada: {error}", "policy": "Una solicitud por dirección y hasta tres solicitudes por IP cada 24 horas."
+    "title": "Faucet de Xitchain Testnet", "intro": "Recibe 10 XTC para desarrollo y pruebas.", "address": "Dirección Xitcoin", "invalid_address": "Dirección Xitcoin no válida.", "request": "Solicitar 10 XTC", "checking": "Comprobando el estado del faucet…", "ready": "Faucet listo: {amount} XTC por solicitud.", "unavailable": "Faucet temporalmente no disponible.", "submitting": "Enviando solicitud…", "sent": "{amount} XTC enviados.", "refused": "Solicitud rechazada: {error}", "policy": "Una solicitud por dirección y hasta tres solicitudes por IP cada 24 horas."
   }
 }

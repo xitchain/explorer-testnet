@@ -1,4 +1,4 @@
-# Xitcoin Public Testnet acceptance
+# Xitchain Testnet acceptance
 
 Acceptance date: 2026-09-02
 

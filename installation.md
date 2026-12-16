@@ -1,7 +1,7 @@
 # Installation and deployment
 
 This repository contains the official explorer configuration for the
-**Xitcoin Public Testnet**:
+**Xitchain Testnet**:
 
 - a Ping-based Cosmos explorer;
 - a separately operated Blockscout EVM explorer.
@@ -37,7 +37,7 @@ output is written to `dist/`.
 
 Before publishing a build, verify:
 
-- public network name: `Xitcoin Public Testnet`;
+- public network name: `Xitchain Testnet`;
 - Cosmos chain ID: `xitcoin-testnet-pq-1`;
 - EVM chain ID: `101090` (`0x18ae2`);
 - native asset: XTC, base denomination `axtc`, 18 decimals;

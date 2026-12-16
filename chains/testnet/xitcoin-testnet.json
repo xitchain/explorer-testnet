@@ -1,6 +1,6 @@
 {
   "chain_name": "xitcoin-testnet",
-  "registry_name": "Xitcoin Public Testnet",
+  "registry_name": "Xitchain Testnet",
   "network_type": "testnet",
   "api": [
     {

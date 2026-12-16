@@ -22,7 +22,7 @@
     "links": "链接"
   },
   "pages": {
-    "title": "Xitcoin Explorer",
+    "title": "Xitchain Explorer",
     "slogan": "Xitchain 测试网浏览器：区块、验证者和投票",
     "description": "网络",
     "search_placeholder": "搜索区块链",
@@ -293,6 +293,6 @@
     "logo": "标志", "token": "代币", "supply": "供应量", "display_denom": "显示单位", "atomic_denom": "最小单位"
   },
   "xitcoin_faucet": {
-    "title": "Xitcoin 测试网水龙头", "intro": "领取 10 XTC 用于开发和测试。", "address": "Xitcoin 地址", "invalid_address": "无效的 Xitcoin 地址。", "request": "领取 10 XTC", "checking": "正在检查水龙头状态…", "ready": "水龙头已就绪：每次请求 {amount} XTC。", "unavailable": "水龙头暂时不可用。", "submitting": "正在提交请求…", "sent": "已发送 {amount} XTC。", "refused": "请求被拒绝：{error}", "policy": "每个地址一次请求，每个 IP 每 24 小时最多三次请求。"
+    "title": "Xitchain 测试网水龙头", "intro": "领取 10 XTC 用于开发和测试。", "address": "Xitcoin 地址", "invalid_address": "无效的 Xitcoin 地址。", "request": "领取 10 XTC", "checking": "正在检查水龙头状态…", "ready": "水龙头已就绪：每次请求 {amount} XTC。", "unavailable": "水龙头暂时不可用。", "submitting": "正在提交请求…", "sent": "已发送 {amount} XTC。", "refused": "请求被拒绝：{error}", "policy": "每个地址一次请求，每个 IP 每 24 小时最多三次请求。"
   }
 }
