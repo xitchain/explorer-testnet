@@ -18,7 +18,7 @@ test('consensus uses exact voting power, current snapshot zeros and invalid data
   assert.match(consensusStep('1'), /NewHeight/);assert.equal(consensusStep('99'), 'Unavailable');
 });
 test('wallet public name differs from route; unquoted testnet price is unavailable', () => {
-  assert.equal(walletPublicName({chainName:'xitcoin-testnet',prettyName:'Xitcoin Public Testnet'}),'Xitcoin Public Testnet');
+  assert.equal(walletPublicName({chainName:'xitcoin-testnet',prettyName:'Xitchain Testnet'}),'Xitchain Testnet');
   const c=JSON.parse(fs.readFileSync(new URL('../chains/testnet/xitcoin-testnet.json',import.meta.url)));
   assert.equal(c.assets[0].base,'axtc');assert.equal(c.assets[0].symbol,'XTC');assert.equal(c.assets[0].exponent,'18');
   assert.equal(c.coingecko,'');assert.equal(c.assets[0].coingecko_id,'');

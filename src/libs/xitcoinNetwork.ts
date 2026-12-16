@@ -6,7 +6,7 @@ export const NETWORKS = Object.freeze({
   testnet: Object.freeze({
     mode: 'testnet',
     route: 'xitcoin-testnet',
-    name: 'Xitcoin Public Testnet',
+    name: 'Xitchain Testnet',
     chainId: 'xitcoin-testnet-pq-1',
     evmChainId: 101090,
     rest: 'https://api-testnet.xitchain.com',

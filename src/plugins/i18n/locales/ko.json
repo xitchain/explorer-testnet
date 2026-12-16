@@ -23,7 +23,7 @@
     "links": "링크"
   },
   "pages": {
-    "title": "Xitcoin Explorer",
+    "title": "Xitchain Explorer",
     "title_all": "404",
     "tag": "베타",
     "tag_all": "페이지를 찾을 수 없습니다",
@@ -305,6 +305,6 @@
     "logo": "로고", "token": "토큰", "supply": "공급량", "display_denom": "표시 단위", "atomic_denom": "최소 단위"
   },
   "xitcoin_faucet": {
-    "title": "Xitcoin 테스트넷 Faucet", "intro": "개발 및 테스트용 10 XTC를 받으세요.", "address": "Xitcoin 주소", "invalid_address": "유효하지 않은 Xitcoin 주소입니다.", "request": "10 XTC 요청", "checking": "Faucet 상태 확인 중…", "ready": "Faucet 준비 완료: 요청당 {amount} XTC.", "unavailable": "Faucet을 일시적으로 사용할 수 없습니다.", "submitting": "요청 제출 중…", "sent": "{amount} XTC를 전송했습니다.", "refused": "요청 거부됨: {error}", "policy": "주소당 한 번, IP당 24시간마다 최대 세 번 요청할 수 있습니다."
+    "title": "Xitchain 테스트넷 Faucet", "intro": "개발 및 테스트용 10 XTC를 받으세요.", "address": "Xitcoin 주소", "invalid_address": "유효하지 않은 Xitcoin 주소입니다.", "request": "10 XTC 요청", "checking": "Faucet 상태 확인 중…", "ready": "Faucet 준비 완료: 요청당 {amount} XTC.", "unavailable": "Faucet을 일시적으로 사용할 수 없습니다.", "submitting": "요청 제출 중…", "sent": "{amount} XTC를 전송했습니다.", "refused": "요청 거부됨: {error}", "policy": "주소당 한 번, IP당 24시간마다 최대 세 번 요청할 수 있습니다."
   }
 }

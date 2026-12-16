@@ -23,7 +23,7 @@
     "links": "リンク"
   },
   "pages": {
-    "title": "Xitcoin Explorer",
+    "title": "Xitchain Explorer",
     "title_all": "404",
     "tag": "ベータ",
     "tag_all": "ページが見つかりません",
@@ -305,6 +305,6 @@
     "logo": "ロゴ", "token": "トークン", "supply": "供給量", "display_denom": "表示単位", "atomic_denom": "最小単位"
   },
   "xitcoin_faucet": {
-    "title": "Xitcoin テストネット Faucet", "intro": "開発とテスト用に 10 XTC を受け取ります。", "address": "Xitcoin アドレス", "invalid_address": "無効な Xitcoin アドレスです。", "request": "10 XTC をリクエスト", "checking": "Faucet の状態を確認中…", "ready": "Faucet は利用可能です：1 回につき {amount} XTC。", "unavailable": "Faucet は一時的に利用できません。", "submitting": "リクエストを送信中…", "sent": "{amount} XTC を送信しました。", "refused": "リクエストが拒否されました：{error}", "policy": "1 アドレスにつき 1 回、各 IP は 24 時間ごとに最大 3 回までリクエストできます。"
+    "title": "Xitchain テストネット Faucet", "intro": "開発とテスト用に 10 XTC を受け取ります。", "address": "Xitcoin アドレス", "invalid_address": "無効な Xitcoin アドレスです。", "request": "10 XTC をリクエスト", "checking": "Faucet の状態を確認中…", "ready": "Faucet は利用可能です：1 回につき {amount} XTC。", "unavailable": "Faucet は一時的に利用できません。", "submitting": "リクエストを送信中…", "sent": "{amount} XTC を送信しました。", "refused": "リクエストが拒否されました：{error}", "policy": "1 アドレスにつき 1 回、各 IP は 24 時間ごとに最大 3 回までリクエストできます。"
   }
 }

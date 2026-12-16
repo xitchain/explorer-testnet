@@ -1,6 +1,6 @@
-# Xitcoin Public Testnet Explorer
+# Xitchain Testnet Explorer
 
-Official Cosmos and EVM explorers for the Xitcoin Public Testnet. The Cosmos
+Official Cosmos and EVM explorers for the Xitchain Testnet. The Cosmos
 interface is built from the standard [Ping Explorer](https://github.com/ping-pub/explorer)
 source; EVM activity is indexed by Blockscout.
 
@@ -14,7 +14,7 @@ source; EVM activity is indexed by Blockscout.
 - Genesis supply: 477,000,000 XTC
 - Faucet: 10 XTC per accepted request
 
-The public-facing network name is **Xitcoin Public Testnet**. The Cosmos chain
+The public-facing network name is **Xitchain Testnet**. The Cosmos chain
 ID above is its technical identifier. The chain itself is called Xitchain; the
 canonical public documentation is on [xitcoin.com](https://xitcoin.com/docs/)
 (network details: <https://xitcoin.com/chain/>).

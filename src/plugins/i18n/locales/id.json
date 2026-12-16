@@ -21,7 +21,7 @@
     "links": "Tautan"
   },
   "pages": {
-    "title": "Xitcoin Explorer",
+    "title": "Xitchain Explorer",
     "title_all": "404",
     "tag": "Beta",
     "tag_all": "Halaman Tidak Ditemukan",
@@ -291,6 +291,6 @@
     "logo": "Logo", "token": "Token", "supply": "Pasokan", "display_denom": "Denominasi tampilan", "atomic_denom": "Denominasi atomik"
   },
   "xitcoin_faucet": {
-    "title": "Faucet Testnet Xitcoin", "intro": "Terima 10 XTC untuk pengembangan dan pengujian.", "address": "Alamat Xitcoin", "invalid_address": "Alamat Xitcoin tidak valid.", "request": "Minta 10 XTC", "checking": "Memeriksa status faucet…", "ready": "Faucet siap: {amount} XTC per permintaan.", "unavailable": "Faucet sementara tidak tersedia.", "submitting": "Mengirim permintaan…", "sent": "{amount} XTC telah dikirim.", "refused": "Permintaan ditolak: {error}", "policy": "Satu permintaan per alamat dan hingga tiga permintaan per IP setiap 24 jam."
+    "title": "Faucet Testnet Xitchain", "intro": "Terima 10 XTC untuk pengembangan dan pengujian.", "address": "Alamat Xitcoin", "invalid_address": "Alamat Xitcoin tidak valid.", "request": "Minta 10 XTC", "checking": "Memeriksa status faucet…", "ready": "Faucet siap: {amount} XTC per permintaan.", "unavailable": "Faucet sementara tidak tersedia.", "submitting": "Mengirim permintaan…", "sent": "{amount} XTC telah dikirim.", "refused": "Permintaan ditolak: {error}", "policy": "Satu permintaan per alamat dan hingga tiga permintaan per IP setiap 24 jam."
   }
 }

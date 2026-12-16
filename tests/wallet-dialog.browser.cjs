@@ -298,7 +298,7 @@ const reports = [];
             );
           const text = await dialog.innerText();
           assert.ok(!/cosmoshub-4|\bATOM\b/.test(text));
-          assert.match(text, /Xitcoin Public Testnet/);
+          assert.match(text, /Xitchain Testnet/);
           assert.match(text, /XTC/);
           assert.equal(
             await dialog.locator('#xitcoin-tx-sender').inputValue(),
