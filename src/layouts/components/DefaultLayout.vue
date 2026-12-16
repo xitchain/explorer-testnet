@@ -80,7 +80,7 @@ dayjs();
 </script>
 
 <template>
-  <div class="bg-gray-100 dark:bg-[#171d30]">
+  <div class="bg-gray-100 dark:bg-[#100d0b]">
     <!-- sidebar -->
     <div
       class="w-64 fixed z-50 left-0 top-0 bottom-0 overflow-auto bg-base-100 border-r border-gray-100 dark:border-gray-700"
@@ -89,7 +89,7 @@ dayjs();
       <div class="flex justify-between mt-1 pl-4 py-4 mb-1">
         <RouterLink to="/" class="flex items-center">
           <img class="h-10 w-10 rounded-md" src="/assets/xitcoin-logo.png" alt="Xitcoin" />
-          <h1 class="ml-3 flex-1 text-2xl font-semibold dark:text-white">Xitcoin Explorer</h1>
+          <h1 class="ml-3 flex-1 text-xl font-semibold whitespace-nowrap dark:text-white">Xitcoin Explorer</h1>
         </RouterLink>
         <button type="button" aria-label="Close navigation"
           class="pr-4 cursor-pointer xl:!hidden"
@@ -141,7 +141,7 @@ dayjs();
                 @click="sidebarShow = false"
                 class="hover:bg-active rounded cursor-pointer px-3 py-2 flex items-center"
                 :class="{
-                  '!bg-primary': selected($route, el),
+                  '!bg-primary/10': selected($route, el),
                 }"
                 :to="el.to"
               >
@@ -150,7 +150,7 @@ dayjs();
                   icon="mdi:chevron-right"
                   class="mr-2 ml-3"
                   :class="{
-                    'text-white': $route.path === el?.to?.path && item?.title !== 'Favorite',
+                    'text-primary': $route.path === el?.to?.path && item?.title !== 'Favorite',
                   }"
                 />
                 <img alt=""
@@ -164,7 +164,7 @@ dayjs();
                 <div
                   class="text-base capitalize text-base-content/70"
                   :class="{
-                    '!text-white': selected($route, el),
+                    '!text-primary': selected($route, el),
                   }"
                 >
                   {{ item?.title === 'Favorite' ? el?.title : $t(el?.title) }}

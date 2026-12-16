@@ -351,10 +351,10 @@ async function submit() {
 <style scoped>
 .xitcoin-tx-dialog {
   padding: 0;
-  border: 1px solid #64748b;
+  border: 1px solid #7d736a;
   border-radius: 16px;
   background: #fff;
-  color: #172033;
+  color: #1a130d;
   width: min(540px, calc(100vw - 24px));
   max-height: calc(100dvh - 24px);
   overflow: auto;
@@ -376,7 +376,7 @@ select {
   width: 100%;
   min-width: 0;
   padding: 10px;
-  border: 1px solid #64748b;
+  border: 1px solid #7d736a;
   border-radius: 8px;
   background: transparent;
   color: inherit;
@@ -392,8 +392,8 @@ select:disabled {
   margin-top: 12px;
 }
 :global(html[data-theme='dark'] .xitcoin-tx-dialog) {
-  background: #172033;
-  color: #f1f5f9;
+  background: #17130f;
+  color: #f1e6da;
 }
 :global(html[data-theme='dark'] .xitcoin-tx-dialog .tx-error) {
   color: #fca5a5;
@@ -401,21 +401,21 @@ select:disabled {
 .btn {
   /* Keep text/background contrast stable when wallet actions become enabled. */
   transition: none !important;
-  background: #e2e8f0 !important;
-  color: #172033 !important;
-  border-color: #64748b !important;
+  background: #ede8e1 !important;
+  color: #1a130d !important;
+  border-color: #7d736a !important;
   opacity: 1 !important;
 }
 .btn-primary {
-  background: #4338ca !important;
+  background: #b45309 !important;
   color: #fff !important;
 }
 .btn:disabled {
-  background: #cbd5e1 !important;
-  color: #334155 !important;
+  background: #d8d0c5 !important;
+  color: #4a4039 !important;
 }
 option {
   background: #fff;
-  color: #172033;
+  color: #1a130d;
 }
 </style>

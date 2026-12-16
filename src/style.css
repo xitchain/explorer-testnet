@@ -21,16 +21,16 @@ body {
 }
 
 :root {
-  --text-main: #333;
-  --text-secondary: #4b525d;
-  --bg-active: #fbfbfc;
+  --text-main: #1a130d;
+  --text-secondary: #5c524a;
+  --bg-active: #f6f3ee;
 }
 
 html.dark,
 html[data-theme='dark'] {
-  --text-main: #f7f7f7;
-  --text-secondary: #b7bed0;
-  --bg-active: #242b40;
+  --text-main: #fff3e6;
+  --text-secondary: #b9aea3;
+  --bg-active: #211b15;
 }
 
 .table th:first-child {
@@ -53,21 +53,22 @@ html[data-theme='dark'] {
   transform: translateY(-calc(15%));
 }
 
-:focus-visible { outline: 3px solid #f59e0b !important; outline-offset: 3px; }
+:focus-visible { outline: 3px solid #f58804 !important; outline-offset: 3px; }
 .table th { white-space: normal; }
-html.dark .table th, html[data-theme="dark"] .table th { color: #c3cadd; opacity: 1; }
+html.dark .table th, html[data-theme="dark"] .table th { color: #c9beb3; opacity: 1; }
 
-html.dark [class*="text-base-content/"], html[data-theme="dark"] [class*="text-base-content/"] { color: #b7c0d4; }
-html.dark .text-primary, html.dark .link-primary { color: #aab1ff; }
+html.dark [class*="text-base-content/"], html[data-theme="dark"] [class*="text-base-content/"] { color: #b9aea3; }
+html.dark .text-primary, html.dark .link-primary { color: #edb06a; }
 html.dark .text-primary a { color: inherit; }
-html.dark .tab-active, html.dark .bg-primary, html.dark .btn-primary { color: #fff; }
-html.dark .badge-error, html.dark .btn[class*="!bg-info"], html.dark .btn[class*="!bg-yes"] { color: #172033 !important; }
+html.dark .tab-active, html.dark .bg-primary { color: #140e08; }
+html.dark .btn-primary { color: #140e08 !important; }
+html.dark .badge-error, html.dark .btn[class*="!bg-info"], html.dark .btn[class*="!bg-yes"] { color: #140e08 !important; }
 
 /* Muted text and colored controls also need readable foregrounds in light mode. */
 html[data-theme='light'] .table th,
 html[data-theme='light'] [class*='text-base-content/'],
 html[data-theme='light'] .tab:not(.tab-active) {
-  color: #4b5563;
+  color: #5c524a;
   opacity: 1;
 }
 html[data-theme='light'] .tab-active,
@@ -78,14 +79,14 @@ html[data-theme='light'] .btn-primary {
 html[data-theme='light'] .badge-error,
 html[data-theme='light'] .btn[class*='!bg-info'],
 html[data-theme='light'] .btn[class*='!bg-yes'] {
-  color: #172033 !important;
+  color: #140e08 !important;
 }
 html[data-theme='light'] .text-success,
 html[data-theme='light'] .text-yes {
   color: #067647;
 }
 html[data-theme='light'] .text-info {
-  color: #075985;
+  color: #8a3f07;
 }
 html[data-theme='light'] .text-error {
   color: #b42318;
@@ -94,4 +95,21 @@ html[data-theme='light'] .text-error {
 /* The legacy transaction widget must inherit the active theme contrast. */
 ping-tx-dialog > .text-gray-600 {
   color: hsl(var(--bc));
+}
+
+/* A disabled button stays readable on both backgrounds. */
+html.dark .btn[disabled],
+html.dark .btn:disabled {
+  background-color: #2a231c !important;
+  color: #b9aea3 !important;
+}
+html[data-theme='light'] .btn[disabled],
+html[data-theme='light'] .btn:disabled {
+  background-color: #e6e0d8 !important;
+  color: #5c524a !important;
+}
+
+/* The wallet widget ships its own copy of this utility, in a cold gray. */
+html[data-theme='light'] .bg-gray-100 {
+  background-color: #f6f3ee;
 }
